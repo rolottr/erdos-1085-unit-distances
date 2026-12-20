@@ -1,0 +1,32 @@
+name: Verify exponents and LaTeX build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run exact rational exponent & finite self-tests
+        run: |
+          python3 -B verify_exponents.py --self-test
+          python3 -B verify_exponents.py
+      - name: Install Tectonic and compile main.tex
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          ./tectonic --keep-logs main.tex
+          test "$(grep -c '^!' main.log || true)" -eq 0
+          test "$(grep -c 'Overfull' main.log || true)" -eq 0
+          test "$(grep -c 'Underfull' main.log || true)" -eq 0
+          test "$(grep -ci 'undefined' main.log || true)" -eq 0
+          test "$(grep -c 'Package hyperref Warning' main.log || true)" -eq 0
