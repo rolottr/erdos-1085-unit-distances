@@ -4,7 +4,7 @@
 **Author:** Nicolas Fernando Martini (nmartini.dev@gmail.com).
 **Claim.** For every $\varepsilon>0$ and all $P,Q\subset\mathbb R^3$ with $|P|=|Q|=n$,
 $\#\{(p,q)\in P\times Q:|p-q|=1\}\le C_\varepsilon n^{103/69+\varepsilon}$; hence $u_3(n)\le C_\varepsilon n^{103/69+\varepsilon}$.
-$103/69=1.49275\ldots$, $295/197=1.49746\ldots$, difference $64/13593$. The conjectured exponent $4/3$, in the sense
+$103/69=1.49275\ldots$, $295/197=1.49746\ldots$, difference $64/13593$. The exponent $103/69$ was first posted by Wu and Peng (Zenodo, 10 December 2026): their proof also partitions the centers at the scales $n^{13/69}$ and $n^{17/69}$ and pools the circles block by block, and differs afterwards (`main.tex` Sections 1.2 and 1.4, added 21 December 2026). No priority is claimed for the exponent. The conjectured exponent $4/3$, in the sense
 $u_3(n)\ll_\varepsilon n^{4/3+\varepsilon}$, is not reached; Erdős's lower bound $u_3(n)=\Omega(n^{4/3}\log\log n)$ rules out $O(n^{4/3})$.
 
 **Status.** Preprint awaiting human expert review. The arithmetic of the exponent optimization, the optimality certificate and several finite configurations
@@ -78,7 +78,7 @@ is compared with Zahl's $\alpha=5/17$.
 6. **Statement fidelity, history, bibliography.** The conjecture is stated as exponent $4/3$ in the $\varepsilon$-sense, together with
    Erdős's $\Omega(n^{4/3}\log\log n)$. Corollary 1.2 is referred to as a corollary; the tangent midpoint is charged when two points of a
    cell are at distance two; pool sizes carry an implicit $O_\varepsilon(\cdot)$; the planar fallback of Remark 2.5(b) is compared with
-   $103/69+\varepsilon$ (and with $103/69$ only for $\varepsilon<1/39$). Bibliography: Zahl, IMRN 2019, no. 20, 6235–6284,
+   $103/69+\varepsilon$ (and with $103/69$ only for $\varepsilon<1/39$). Wu and Peng, Zenodo doi:10.5281/zenodo.25048834 (10 December 2026), is cited in Sections 1.2, 1.4 and 4.1; the comparison in Section 1.4 was written from their deposited LaTeX source (release v1.0.0) and their proof was not checked. Bibliography: Zahl, IMRN 2019, no. 20, 6235–6284,
    doi:10.1093/imrn/rnx336; Sharir–Zahl erratum, IMRN 2023, no. 2, 1795–1800, doi:10.1093/imrn/rnab119; arXiv:1706.05118v3
    (28 Feb 2022); Ajtai–Chvátal–Newborn–Szemerédi with the initials M. M. Newborn and E. Szemerédi; Ellenberg–Solymosi–Zahl,
    Discrete Analysis 2016:18, 22 pp. The PDF metadata carries the author's name.
@@ -116,7 +116,7 @@ only. Check mechanically with
 ## 5. Limits of the verification performed so far
 
 - **Build (measured).** `main.tex` compiles with Tectonic 0.17.0 (XeTeX-based engine, `amsart`, standard packages only,
-  `thebibliography` inline; no separate pdfLaTeX log was inspected locally) to a 44-page PDF: 0 errors, 0 undefined references or citations, 0 hyperref warnings, 0 overfull boxes,
+  `thebibliography` inline; no separate pdfLaTeX log was inspected locally) to a 46-page PDF: 0 errors, 0 undefined references or citations, 0 hyperref warnings, 0 overfull boxes,
   0 underfull boxes. `\cO` is defined, the three mathematical section titles use `\texorpdfstring`, `\raggedbottom` lets pages end
   short, and `\hypersetup{pdfauthor={Nicolas Fernando Martini}}` sets the author in the PDF metadata. Compile locally
   once more and read the log before circulating.
